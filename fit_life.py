@@ -19,10 +19,10 @@ if user_age in years_with_g:
 else:
     user_age_end = "л."
 
-user_height = float(input("Какой у вас рост в сантиметрах? "))
 user_weight = float(input("Какой у вас вес в килограммах? "))
+user_height = float(input("Какой у вас рост в метрах? "))
 
-bmi = round(user_weight / (user_height / 100) ** 2, 1)
+bmi = round(user_weight / user_height ** 2, 1)
 water_ml = user_weight * 30
 water_l = water_ml / 1000
 
