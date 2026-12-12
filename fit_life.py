@@ -15,44 +15,41 @@ YEARS_WITH_G = (
 )
 
 
-def get_int_input(prompt, error_message):
-    """Запрашивает целое число до корректного ввода."""
-    while True:
-        try:
-            return int(input(prompt))
-        except ValueError:
-            print(error_message)
-
-
-def get_float_input(prompt, error_message):
-    """Запрашивает число с плавающей точкой, заменяя запятую на точку."""
-    while True:
-        try:
-            raw_value = input(prompt)
-            return float(raw_value.replace(",", ".").strip())
-        except ValueError:
-            print(error_message)
-
-
 def calculate_health_metrics():
     """Собирает данные пользователя и вычисляет ИМТ и норму воды."""
     print("Здравствуйте! Рады вас видеть")
     user_name = input("Назовите своё имя: ")
 
-    user_age = get_int_input(
-        "Сколько вам лет? (введите целое число полных лет): ",
-        "Ошибка: введите возраст целым числом, например 25.",
-    )
+    while True:
+        try:
+            user_age = int(
+                input("Сколько вам лет? (целое число): "),
+            )
+            break
+        except ValueError:
+            print("Введите возраст целым числом, например 25.")
+
     user_age_end = "г." if user_age in YEARS_WITH_G else "л."
 
-    user_weight = get_float_input(
-        "Какой у вас вес в кг? (можно через точку или запятую): ",
-        "Ошибка: введите вес числом, например 70.5 или 70,5.",
-    )
-    user_height = get_float_input(
-        "Какой у вас рост в метрах? (например, 1.75 или 1,75): ",
-        "Ошибка: введите рост в метрах числом, например 1.75 или 1,75.",
-    )
+    while True:
+        try:
+            raw_weight = input(
+                "Какой у вас вес в кг? (через точку или запятую): ",
+            )
+            user_weight = float(raw_weight.replace(",", ".").strip())
+            break
+        except ValueError:
+            print("Введите вес числом, например 70.5 или 70,5.")
+
+    while True:
+        try:
+            raw_height = input(
+                "Какой у вас рост в метрах? (например, 1.75 или 1,75): ",
+            )
+            user_height = float(raw_height.replace(",", ".").strip())
+            break
+        except ValueError:
+            print("Введите рост числом, например 1.75 или 1,75.")
 
     bmi = round(user_weight / user_height ** 2, 1)
     water_ml = user_weight * WATER_ML_PER_KG
