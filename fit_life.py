@@ -68,14 +68,12 @@ def calculate_health_metrics():
 
 
 if __name__ == "__main__":
-    (
-        user_name, user_age, user_age_end, bmi, water_l
-    ) = calculate_health_metrics()
+    user_name, user_age, user_age_end, bmi, water_l = calculate_health_metrics()
 
     print(
         f"Отчёт для пользователя: {user_name} ({user_age} {user_age_end})\n"
         f"Твой Индекс Массы Тела: {bmi}\n"
         f"Рекомендуемая норма воды: {water_l} л. в день\n\n"
         f"Расчёт окончен. Будьте здоровы!"
-    )
-    
+    )  
+     
